@@ -116,6 +116,7 @@ export default function AdminLayout() {
     const buildCollapsibleGroup = (label, slug, iconClass) => {
       const isOpen = !!expandedDirs[slug];
       return {
+        slug,
         label: (
           <button type="button" onClick={() => toggleDir(slug)} className="flex w-full items-center justify-between text-left hover:text-white">
             <span><i className={`fa-solid ${iconClass} mr-1.5 text-[10px]`} aria-hidden="true" />{label}</span>
@@ -182,6 +183,15 @@ export default function AdminLayout() {
     { to: '/admin/login-history', label: 'Login History', icon: 'fa-clock-rotate-left', onClick: close },
     { to: '/admin/account/password', label: 'Change Password', icon: 'fa-key', onClick: close },
   ] });
+
+  // Restricted login: hide the OTPRI site pages, Communication, Administration and Account groups for username "support"
+  if ((user?.username || '').toLowerCase() === 'support') {
+    const HIDE = ['Communication', 'Administration', 'Account'];
+    for (let i = groups.length - 1; i >= 0; i--) {
+      const g = groups[i];
+      if ((typeof g.label === 'string' && (HIDE.includes(g.label) || /otpri/i.test(g.label))) || g.slug === 'otpri') groups.splice(i, 1);
+    }
+  }
 
   const signOut = async () => { await logout.mutateAsync(); navigate('/login', { replace: true }); };
 

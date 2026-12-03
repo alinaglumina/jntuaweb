@@ -62,7 +62,8 @@ export default function HeroSlider({ slides = [], interval = 6000, height = 'min
                   zIndex: 10 - a, cursor: d !== 0 ? 'pointer' : 'default',
                   background: 'linear-gradient(135deg,#0b2a4a,#1c4a7a)',
                 }}>
-                {s.image && <img src={s.image} alt={s.title || ''} className="h-full w-full object-cover"
+                {s.image && <img src={s.image} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" draggable={false} />}
+                {s.image && <img src={s.image} alt={s.title || ''} className="relative h-full w-full object-contain"
                   style={{ filter: 'brightness(1.1) contrast(1.08) saturate(1.15)' }} draggable={false} />}
                 <div className="pointer-events-none absolute inset-0 bg-white transition-opacity duration-700"
                   style={{ opacity: d === 0 ? 0 : 0.35 }} />

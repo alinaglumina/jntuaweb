@@ -1,15 +1,33 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-// Reusable auto-advancing hero carousel with a 3D "coverflow" look.
-// slides: [{ image?, title }]. The centre slide faces forward; neighbours tilt back
-// and shrink to either side. Click a side slide to bring it forward.
+// Reusable auto-advancing hero carousel with a rotating 3D CUBE transition.
+// slides: [{ image?, title }]. Each change turns the cube 90° to bring the next slide's face to the front.
 // Falls back to a flat, fading slider on phones and when the visitor prefers reduced motion.
+const DURATION = 900; // ms for one cube turn
+
+function Face({ s }) {
+  return (
+    <>
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg,#0b2a4a,#1c4a7a)' }} />
+      {s.image && <img src={s.image} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" draggable={false} />}
+      {s.image && <img src={s.image} alt={s.title || ''} className="relative h-full w-full object-contain"
+        style={{ filter: 'brightness(1.1) contrast(1.08) saturate(1.15)' }} draggable={false} />}
+    </>
+  );
+}
+
 export default function HeroSlider({ slides = [], interval = 6000, height = 'min-h-[624px]' }) {
   const items = slides.length ? slides : [{ _id: 'd', title: 'Welcome to JNTUA' }];
   const n = items.length;
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(0);          // slide on the front face
+  const [target, setTarget] = useState(0); // slide on the incoming face
+  const [dir, setDir] = useState(0);       // 1 = next (turn left), -1 = previous, 0 = idle
+  const [turn, setTurn] = useState(false); // true while the cube is rotating
   const [paused, setPaused] = useState(false);
   const [flat, setFlat] = useState(false);
+  const [w, setW] = useState(900);
+  const stageRef = useRef(null);
+  const timers = useRef([]);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)');
@@ -18,7 +36,25 @@ export default function HeroSlider({ slides = [], interval = 6000, height = 'min
     return () => mq.removeEventListener('change', upd);
   }, []);
 
-  const go = useCallback((d) => setI((p) => (p + d + n) % n), [n]);
+  useEffect(() => {
+    const el = stageRef.current; if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setW(Math.min(el.clientWidth * 0.86, 1100)));
+    ro.observe(el); return () => ro.disconnect();
+  }, [flat]);
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const goTo = useCallback((k, d) => {
+    if (n < 2 || dir !== 0 || k === i) return;
+    if (flat) { setI(k); return; }
+    setTarget(k); setDir(d);
+    // two frames so the incoming face is painted before the turn starts
+    requestAnimationFrame(() => requestAnimationFrame(() => setTurn(true)));
+    timers.current.push(setTimeout(() => { setI(k); setTurn(false); setDir(0); }, DURATION + 60));
+  }, [n, dir, i, flat]);
+
+  const go = useCallback((d) => goTo((i + d + n) % n, d), [goTo, i, n]);
+
   useEffect(() => {
     if (n < 2 || paused) return;
     const t = setInterval(() => go(1), interval);
@@ -26,14 +62,12 @@ export default function HeroSlider({ slides = [], interval = 6000, height = 'min
   }, [go, interval, n, paused]);
 
   const cur = items[i % n];
-  const half = Math.floor(n / 2);
-  const offsetOf = (idx) => ((idx - i + n + half) % n) - half; // circular distance from centre
+  const half = w / 2;
 
   return (
     <section className={`relative overflow-hidden bg-white text-navy ${height}`}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      {/* Stage */}
-      <div className="absolute inset-x-0 top-0 bottom-11" style={{ perspective: '1400px' }}>
+      <div ref={stageRef} className="absolute inset-x-0 top-0 bottom-11" style={{ perspective: '1600px' }}>
         {flat ? (
           <AnimatePresence mode="sync">
             {cur.image && (
@@ -45,31 +79,22 @@ export default function HeroSlider({ slides = [], interval = 6000, height = 'min
             )}
           </AnimatePresence>
         ) : (
-          items.map((s, idx) => {
-            const d = offsetOf(idx);
-            const a = Math.abs(d);
-            const visible = a <= 2;
-            return (
-              <div key={s._id || idx}
-                onClick={() => d !== 0 && setI(idx)}
-                aria-hidden={d !== 0}
-                className="absolute bottom-6 top-6 overflow-hidden rounded-xl shadow-2xl"
-                style={{
-                  left: '50%', width: 'min(66%, 1040px)',
-                  transform: `translateX(calc(-50% + ${d * 60}%)) translateZ(${-a * 240}px) rotateY(${-d * 38}deg) scale(${1 - a * 0.07})`,
-                  transition: 'transform 0.8s cubic-bezier(.22,.8,.3,1), opacity 0.8s ease',
-                  opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none',
-                  zIndex: 10 - a, cursor: d !== 0 ? 'pointer' : 'default',
-                  background: 'linear-gradient(135deg,#0b2a4a,#1c4a7a)',
-                }}>
-                {s.image && <img src={s.image} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" draggable={false} />}
-                {s.image && <img src={s.image} alt={s.title || ''} className="relative h-full w-full object-contain"
-                  style={{ filter: 'brightness(1.1) contrast(1.08) saturate(1.15)' }} draggable={false} />}
-                <div className="pointer-events-none absolute inset-0 bg-white transition-opacity duration-700"
-                  style={{ opacity: d === 0 ? 0 : 0.35 }} />
+          <div className="absolute bottom-6 top-6" style={{
+            left: '50%', width: w, marginLeft: -half, transformStyle: 'preserve-3d',
+            transform: `translateZ(${-half}px) rotateY(${turn ? -dir * 90 : 0}deg)`,
+            transition: turn ? `transform ${DURATION}ms cubic-bezier(.55,.05,.25,1)` : 'none',
+          }}>
+            <div className="absolute inset-0 overflow-hidden rounded-xl shadow-2xl"
+              style={{ transform: `translateZ(${half}px)`, backfaceVisibility: 'hidden' }}>
+              <Face s={cur} />
+            </div>
+            {dir !== 0 && (
+              <div className="absolute inset-0 overflow-hidden rounded-xl shadow-2xl"
+                style={{ transform: `rotateY(${dir * 90}deg) translateZ(${half}px)`, backfaceVisibility: 'hidden' }}>
+                <Face s={items[target % n]} />
               </div>
-            );
-          })
+            )}
+          </div>
         )}
       </div>
 
@@ -91,7 +116,7 @@ export default function HeroSlider({ slides = [], interval = 6000, height = 'min
           </AnimatePresence>
           {n > 1 && (
             <div className="absolute right-0 flex shrink-0 gap-2">
-              {items.map((_, k) => <button key={k} onClick={() => setI(k)} aria-label={`Slide ${k + 1}`} className={`h-2 w-2 rounded-full ${k === i % n ? 'bg-gold' : 'bg-navy/20'}`} />)}
+              {items.map((_, k) => <button key={k} onClick={() => goTo(k, k > i ? 1 : -1)} aria-label={`Slide ${k + 1}`} className={`h-2 w-2 rounded-full ${k === i % n ? 'bg-gold' : 'bg-navy/20'}`} />)}
             </div>
           )}
         </div>

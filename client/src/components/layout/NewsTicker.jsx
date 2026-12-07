@@ -13,22 +13,22 @@ export default function NewsTicker() {
   const loopItems = merged.length > 0 ? [...merged, ...merged] : [];
   return (
     <div className="overflow-hidden border-b border-gold/40 bg-gold/10">
-      <div className="container flex items-center gap-3 py-1.5">
-        <span className="flex shrink-0 items-center gap-1.5 rounded bg-gold px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-navy">
+      <div className="container flex items-center gap-3 py-2.5">
+        <span className="flex shrink-0 items-center gap-1.5 rounded bg-gold px-2.5 py-1 text-sm font-bold uppercase tracking-wide text-navy">
           <i className="fa-solid fa-tower-broadcast" aria-hidden="true" /> Live News
         </span>
         <div className="relative flex-1 overflow-hidden">
           {merged.length === 0 ? (
-            <span className="text-xs font-medium text-slate-500">No live updates at the moment.</span>
+            <span className="text-base font-medium text-slate-500">No live updates at the moment.</span>
           ) : (
-            <div className="ticker-track flex w-max gap-10 whitespace-nowrap">
+            <div className="ticker-track flex w-max gap-14 whitespace-nowrap">
               {loopItems.map((n, i) => (
                 <Link
                   key={`${n._id}-${i}`}
                   to={`/notifications/${n._id}`}
-                  className="text-sm font-medium text-navy hover:text-accent"
+                  className="text-lg font-medium text-navy hover:text-accent"
                 >
-                  <span className="mr-1.5 font-semibold text-slate-500">{(i % merged.length) + 1}.</span>{isNew(n) && <span className="mr-2 inline-block animate-pulse rounded bg-accent px-1.5 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wide text-white">New</span>}{n.title}
+                  <span className="mr-1.5 font-semibold text-slate-500">{(i % merged.length) + 1}.</span>{isNew(n) && <span className="mr-2 inline-block animate-pulse rounded bg-accent px-2 py-0.5 align-middle text-xs font-bold uppercase tracking-wide text-white">New</span>}{n.title}
                 </Link>
               ))}
             </div>

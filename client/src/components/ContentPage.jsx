@@ -85,14 +85,14 @@ export default function ContentPage({ pageId, resolveId, sidebar, naacTable }) {
       {PhotoBlock}
       {naacTableEl && <div className="mb-6">{naacTableEl}</div>}
       <div className={`mx-auto max-w-3xl relative ${collapsible && !expanded ? 'max-h-64 overflow-hidden' : ''}`}>
-        <article className="prose-jntua space-y-4">
+        {admin?.profileText ? <SafeHtml html={admin.profileText} markHeadings /> : <article className="prose-jntua space-y-4">
           {page.blocks.map((b, i) => {
             if (b.type === 'heading') { const Tag = `h${Math.min(b.level + 1, 4)}`; return <Tag key={i} className="mt-6 font-display text-navy">{b.text}</Tag>; }
             if (b.type === 'list') return <ul key={i} className="list-disc space-y-1 pl-6 text-slate-700">{b.items.map((it, j) => <li key={j}>{it}</li>)}</ul>;
             return <p key={i} className="leading-relaxed text-slate-700">{b.text}</p>;
           })}
           {page.blocks.length === 0 && !naacTableEl && <p className="text-slate-500">Content coming soon.</p>}
-        </article>
+        </article>}
         {collapsible && !expanded && page.blocks.length > 0 && (
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent" />
         )}

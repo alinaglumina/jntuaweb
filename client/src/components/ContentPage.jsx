@@ -45,7 +45,7 @@ export default function ContentPage({ pageId, resolveId, sidebar, naacTable }) {
     <img
       src={photo}
       alt={admin?.name || page?.title || 'Photo'}
-      className="float-left mr-6 mb-4 h-40 w-40 rounded-full object-cover shadow-md"
+      className="float-left mr-6 mb-4 h-auto w-56 max-w-[45%] rounded-xl object-contain shadow-md"
     />
   ) : null;
 

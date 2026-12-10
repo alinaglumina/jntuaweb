@@ -1003,12 +1003,12 @@
   ]
  },
  "dir-rd": {
-  "title": "Directorate of Research & Development",
+  "title": "Directorate of Research & Doctoral Studies",
   "blocks": [
    {
     "type": "heading",
     "level": 1,
-    "text": "Research & Development"
+    "text": "Research & Doctoral Studies"
    },
    {
     "type": "heading",
@@ -1017,7 +1017,7 @@
    },
    {
     "type": "p",
-    "text": "Research & Development"
+    "text": "Research & Doctoral Studies"
    },
    {
     "type": "heading",
@@ -1027,7 +1027,7 @@
    {
     "type": "heading",
     "level": 3,
-    "text": "Research & Development"
+    "text": "Research & Doctoral Studies"
    },
    {
     "type": "p",
@@ -1040,7 +1040,7 @@
    },
    {
     "type": "p",
-    "text": "This directorate is responsible for Research & Development at JNTUA and its affiliated institutions."
+    "text": "This directorate is responsible for Research & Doctoral Studies at JNTUA and its affiliated institutions."
    },
    {
     "type": "heading",
@@ -1113,7 +1113,7 @@
    },
    {
     "type": "p",
-    "text": "Directorate of Research & Development"
+    "text": "Directorate of Research & Doctoral Studies"
    },
    {
     "type": "heading",

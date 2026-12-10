@@ -8,7 +8,7 @@ export const DIRECTORATES = [
   ['dir-admissions', 'Admissions', 'admissions'],
   ['dir-foreign-affairs-alumni', 'Foreign Affairs & Alumni Matters', 'foreign-affairs-alumni'],
   ['dir-evaluation', 'Evaluation', 'evaluation'],
-  ['dir-rd', 'Research & Development', 'rd'],
+  ['dir-rd', 'Research & Doctoral Studies', 'rd'],
   ['dir-placements', 'IR, Placements & Sponsored Research', 'placements'],
   ['dir-consultancy', 'Industrial Consultancy Services', 'consultancy'],
   ['dir-faculty', 'Faculty Development & Women Empowerment', 'faculty'],

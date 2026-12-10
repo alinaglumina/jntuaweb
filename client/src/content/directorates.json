@@ -486,10 +486,10 @@
     ]
   },
   "rd": {
-    "title": "Research & Development",
+    "title": "Research & Doctoral Studies",
     "director": {
       "name": "Prof.Vaishali G. Ghorpade",
-      "role": "Research & Development",
+      "role": "Research & Doctoral Studies",
       "photo": "/images/directors/drd.jpeg"
     },
     "notifications": [],
@@ -601,7 +601,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Directorate of Research & Development"
+            "text": "Directorate of Research & Doctoral Studies"
           }
         ]
       }

@@ -6,7 +6,7 @@ export const DIRECTORATE_ABBR = {
   admissions: 'DA',
   'foreign-affairs-alumni': 'DFAAM',
   evaluation: 'DE',
-  rd: 'DRD',
+  rd: 'DRDS',
   placements: 'DIRPSR',
   consultancy: 'DICS',
   faculty: 'DFDWE',

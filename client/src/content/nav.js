@@ -16,6 +16,7 @@ export const DIRECTORATES = [
   ['dir-skill', 'Skill, Software Development & Incubation Centre', 'skill'],
   ['dir-otpri', 'Oil Technological & Pharmaceutical Research Institute', 'otpri'],
   ['dir-sms', 'School of Management Studies', 'sms'],
+  ['dir-administration-liaison', 'University Administration Matters & Liaison', 'administration-liaison'],
 ];
 
 export const UNITS = [

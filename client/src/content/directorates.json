@@ -1886,5 +1886,11 @@
         ]
       }
     ]
+  },
+  "administration-liaison": {
+    "title": "University Administration Matters & Liaison",
+    "notifications": [],
+    "quickLinks": [],
+    "tabs": []
   }
 }

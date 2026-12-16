@@ -16,5 +16,4 @@ export const DIRECTORATE_ABBR = {
   otpri: 'DOTPRI',
   sms: 'DSMS',
   registrar: 'Registrar',
-  dual: 'DUAL'
 };

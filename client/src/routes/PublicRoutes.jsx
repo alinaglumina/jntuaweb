@@ -1,3 +1,4 @@
+import AcademicMousTables from '../components/AcademicMousTables.jsx';
 import { Navigate } from 'react-router-dom';
 import DirectoratePage from '../components/DirectoratePage.jsx';
 import { lazy } from 'react';
@@ -67,6 +68,12 @@ export const publicRoutes = [
   { path: 'notifications', element: S(<NotificationCentre />), loader: notificationsLoader, handle: crumb([{ label: 'Notification Centre' }]) },
   { path: 'notifications/:id', element: S(<NotificationDetail />), handle: crumb([{ label: 'Notification Centre', to: '/notifications' }, { label: 'Notification' }]) },
   { path: 'search', element: S(<SearchResults />), handle: crumb([{ label: 'Search' }]) },
+  { path: 'about/academic-mous', element: S(
+      <div className="mx-auto max-w-7xl px-4 py-8">
+        <h1 className="text-2xl font-bold mb-6">MoU&apos;s List</h1>
+        <AcademicMousTables />
+      </div>
+    ), handle: crumb([{ label: 'About' }, { label: "MoU's List" }]) },
   { path: 'alumni', element: S(<ContentPage pageId="alumni" />), loader: contentLoader(() => 'alumni'), handle: crumb([{ label: 'Alumni' }]) },
   { path: 'administration/faculty', element: S(<Faculty />), loader: facultyLoader, handle: crumb([{ label: 'Administration' }, { label: 'Faculty Corner', to: '/administration/faculty' }]) },
   { path: 'administration/executive-council', element: S(<ExecutiveCouncil />), handle: crumb([{ label: 'Administration' }, { label: 'Executive Council', to: '/administration/executive-council' }]) },

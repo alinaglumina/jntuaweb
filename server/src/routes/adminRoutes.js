@@ -62,7 +62,14 @@ function scopedWrite(def) {
 // ── Generic CRUD for every registered resource ──
 for (const [key, def] of Object.entries(RESOURCES)) {
   const c = crudController(def.model, { searchable: def.searchable || [], baseFilter: scopedFilter(def), beforeWrite: scopedWrite(def) });
-  const guard = requireRole(...def.roles);
+  const roleOnly = requireRole(...def.roles);
+    const guard = (req, res, next) => roleOnly(req, res, (err) => {
+      if (err) return next(err);
+      if (def.directorates && req.user.role !== 'admin' && !def.directorates.includes(req.user.directorate)) {
+        return res.status(403).json({ message: 'Not allowed' });
+      }
+      next();
+    });
   const withUpload = [
     // If both a single-file and multi-file field are configured together,
     // they MUST share one multer instance (resourceUploadCombined) — two

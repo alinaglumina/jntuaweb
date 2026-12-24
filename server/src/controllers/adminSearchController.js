@@ -15,7 +15,7 @@ export const adminSearch = asyncHandler(async (req, res) => {
 
   const entries = Object.entries(RESOURCES).filter(([, def]) =>
     Array.isArray(def.searchable) && def.searchable.length &&
-    (role === 'admin' || (def.roles || []).includes(role))
+    (role === 'admin' || (def.roles || []).includes(role)) && (role === 'admin' || !def.directorates || def.directorates.includes(req.user?.directorate))
   );
 
   const groups = await Promise.all(entries.map(async ([key, def]) => {

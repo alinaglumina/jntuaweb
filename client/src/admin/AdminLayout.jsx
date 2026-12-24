@@ -75,10 +75,13 @@ export default function AdminLayout() {
     return `/admin/r/directorate-menu?directorate=${slug}&edit=${item._id}`;
   };
 
+  // Resources that belong to one directorate: resource key -> directorate slug.
+  const OWNED_BY = { 'academic-mous': 'academic' };
+
   // Build the Sidebar groups from the resource manifest.
   const groups = GROUPS.map((g) => {
     const items = visible
-      .filter(([key, d]) => d.group === g.id && !(isAdmin && scopedKeys.has(key) && !['faculty', 'notifications', 'news', 'directorate-content', 'events', 'newsletters'].includes(key)) && !(!isAdmin && g.id === 'content' && !['notifications', 'news', 'newsletters'].includes(key)) && !(!isAdmin && ['institutional', 'academics'].includes(g.id) && !['courses', 'curriculum', 'curriculum-files', 'academic-mous', 'academic-senate'].includes(key)) && !(!isAdmin && g.id === 'collaboration' && user?.directorate !== 'academic') && !(!isAdmin && ['courses', 'curriculum', 'curriculum-files', 'academic-mous', 'academic-senate'].includes(key) && user?.directorate !== 'academic'))
+      .filter(([key, d]) => d.group === g.id && !(isAdmin && OWNED_BY[key]) && !(isAdmin && scopedKeys.has(key) && !['faculty', 'notifications', 'news', 'directorate-content', 'events', 'newsletters'].includes(key)) && !(!isAdmin && g.id === 'content' && !['notifications', 'news', 'newsletters'].includes(key)) && !(!isAdmin && ['institutional', 'academics'].includes(g.id) && !['courses', 'curriculum', 'curriculum-files', 'academic-mous', 'academic-senate'].includes(key)) && !(!isAdmin && g.id === 'collaboration' && user?.directorate !== 'academic') && !(!isAdmin && ['courses', 'curriculum', 'curriculum-files', 'academic-mous', 'academic-senate'].includes(key) && user?.directorate !== 'academic'))
       .map(([key, d]) => ({ to: `/admin/r/${key}`, label: d.label, icon: d.icon, onClick: close }));
     if (g.id === 'system' && isAdmin) {
       items.push({ to: '/admin/media', label: 'Media Library', icon: 'fa-photo-film', onClick: close });
@@ -124,6 +127,7 @@ export default function AdminLayout() {
           </button>
         ),
         items: !isOpen ? [] : [
+          ...Object.keys(OWNED_BY).filter((k) => OWNED_BY[k] === slug).map((k) => ({ to: `/admin/r/${k}`, label: RESOURCES[k].label, icon: RESOURCES[k].icon, onClick: close })),
           // Migrated public-page structure (Home, About, Courses Offered, etc.)
           ...(menuByDirectorate[slug]?.length
             ? [

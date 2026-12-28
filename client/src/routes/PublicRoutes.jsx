@@ -1,3 +1,4 @@
+import OtpriRedirect from '../components/OtpriRedirect.jsx';
 import AcademicMousTables from '../components/AcademicMousTables.jsx';
 import { Navigate } from 'react-router-dom';
 import DirectoratePage from '../components/DirectoratePage.jsx';
@@ -81,6 +82,8 @@ export const publicRoutes = [
   { path: 'ui-kit', element: S(<UIKit />), handle: crumb([{ label: 'UI Kit' }]) },
 
   // DYNAMIC routes — crumb derives the label from the URL param.
+  { path: 'directorates/otpri', element: <OtpriRedirect /> },
+  { path: 'units/otpri', element: <OtpriRedirect /> },
   { path: 'directorates/ipr', element: <Navigate to="/units/ipr" replace /> },
   { path: 'directorates/:key', element: S(<DirectoratePage resolveKey={(p) => p.key} />), loader: contentLoader(dirId),
     handle: { crumb: (m) => [{ label: 'Directorates' }, { label: dirLabel(m.params.key), to: `/directorates/${m.params.key}` }] } },

@@ -54,7 +54,7 @@ export const RESOURCES = {
              F('filename', 'PDF / link', 'file')],
   },
   slides: {
-    label: 'Homepage Slider', group: 'content', icon: 'fa-panorama', roles: ['admin'],
+    label: 'Homepage Slider', group: 'content', icon: 'fa-panorama', roles: ['admin', 'director'],
     columns: ['title', 'order', 'isActive'],
     fields: [F('image', 'Slide image', 'image', { required: true }), F('badge', 'Badge'), F('title', 'Heading'),
              F('subtext', 'Sub-text'), F('order', 'Order', 'number'), F('isActive', 'Active', 'checkbox', { default: true })],

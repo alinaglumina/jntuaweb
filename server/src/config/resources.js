@@ -18,7 +18,7 @@ export const RESOURCES = {
   gallery:             { model: GalleryItem,        upload: ['filename', 'gallery'],     searchable: ['caption'], roles: ['admin', 'director'], sectionField: 'directorateKey' },
   mous:                { model: Mou,                upload: ['document', 'mous'],         searchable: ['orgName'], roles: ['admin', 'director'], sectionField: 'directorateKey' },
   emagazines:          { model: EMagazine,          upload: ['filename', 'magazines'],   searchable: ['monthYear'], roles: ['admin', 'director'], sectionField: 'directorateKey' },
-  slides:              { model: Slide,              upload: ['image', 'slider'],         roles: ['admin'] },
+  slides:              { model: Slide,              upload: ['image', 'slider'],         roles: ['admin', 'director'], directorates: ['public-relations'] },
   faculty:             { model: Faculty,            upload: ['photo', 'images'],         searchable: ['name', 'department'], roles: ['admin', 'director'] },
   administration:      { model: Administration,     uploadFields: [['photo', 'images'], ['attachment', 'administration-profiles']],         roles: ['admin'] },
   'executive-council':        { model: ExecutiveCouncil,      upload: ['photo', 'images'], searchable: ['name'], roles: ['admin'] },

@@ -1,4 +1,4 @@
-import RefundPolicy from '../pages/RefundPolicy.jsx';
+import RefundPolicy from '../pages/RefundCancellationPolicy.jsx';
 import OtpriRedirect from '../components/OtpriRedirect.jsx';
 import AcademicMousTables from '../components/AcademicMousTables.jsx';
 import { Navigate } from 'react-router-dom';

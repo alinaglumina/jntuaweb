@@ -1,3 +1,4 @@
+import RefundPolicy from '../pages/RefundPolicy.jsx';
 import OtpriRedirect from '../components/OtpriRedirect.jsx';
 import AcademicMousTables from '../components/AcademicMousTables.jsx';
 import { Navigate } from 'react-router-dom';
@@ -75,6 +76,7 @@ export const publicRoutes = [
         <AcademicMousTables />
       </div>
     ), handle: crumb([{ label: 'About' }, { label: "MoU's List" }]) },
+  { path: 'refund-cancellation-policy', element: <RefundPolicy />, handle: crumb([{ label: 'Refund and Cancellation Policy' }]) },
   { path: 'alumni', element: S(<ContentPage pageId="alumni" />), loader: contentLoader(() => 'alumni'), handle: crumb([{ label: 'Alumni' }]) },
   { path: 'administration/faculty', element: S(<Faculty />), loader: facultyLoader, handle: crumb([{ label: 'Administration' }, { label: 'Faculty Corner', to: '/administration/faculty' }]) },
   { path: 'administration/executive-council', element: S(<ExecutiveCouncil />), handle: crumb([{ label: 'Administration' }, { label: 'Executive Council', to: '/administration/executive-council' }]) },

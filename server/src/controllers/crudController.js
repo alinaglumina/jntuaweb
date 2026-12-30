@@ -60,6 +60,7 @@ export function crudController(Model, opts = {}) {
 
   const remove = asyncHandler(async (req, res) => {
     const doc = await Model.findById(req.params.id).setOptions({ withDeleted: true });
+    console.log("HARD-DELETE", req.originalUrl, "found:", !!doc);
     if (!doc) throw ApiError.notFound();
     if (typeof doc.softDelete === 'function' && !req.query.hard) await doc.softDelete();
     else await doc.deleteOne();

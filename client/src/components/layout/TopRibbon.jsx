@@ -17,6 +17,10 @@ export default function TopRibbon() {
              className="rounded bg-gold px-2 py-0.5 font-semibold text-navy hover:bg-gold/80">
             <i className="fa-solid fa-file-pen" aria-hidden="true" /> Apply Online OD
           </a>
+          <a href="https://work.icredify.com/degreeverify/jntua" target="_blank" rel="noopener noreferrer"
+             className="rounded bg-gold px-2 py-0.5 font-semibold text-navy hover:bg-gold/80">
+            <i className="fa-solid fa-user-graduate" aria-hidden="true" /> Degree Verification
+          </a>
         </div>
         <div className="flex items-center gap-2">
           {SOCIALS.map(([icon, url]) => (

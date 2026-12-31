@@ -7,9 +7,9 @@ import { HeroSlider, NoticeCard, EventsSlider } from '../components/index.js';
 const UNITS = [
   ['JNTUACEA Ananthapuramu', 'https://www.jntuacea.ac.in/', '/campuses/cea.jpg'],
   ['JNTUACEA Pulivendula', 'https://www.jntuacep.ac.in/', '/campuses/cep.jpg'],
-  ['JNTUACEA Kalikiri', 'https://www.jntuacea.ac.in/', '/campuses/cek.jpg'],
-  ['JNTUA OTPRI', 'https://www.jntua.ac.in/otpri', '/campuses/otpri.jpg'],
-  ['JNTUA SMS', 'https://www.jntua.ac.in/profile/school-of-management-studies', '/campuses/sms.jpg'],
+  ['JNTUACEA Kalikiri', 'https://www.jntuacek.ac.in/', '/campuses/cek.jpg'],
+  ['JNTUA OTPRI', 'https://www.jntuaotpri.ac.in/', '/campuses/otpri.jpg'],
+  ['JNTUA SMS', 'https://jntua.ac.in/directorates/sms', '/campuses/sms.jpg'],
 ];
 const RECOGNITIONS = [
   ['UGC', 'https://www.ugc.gov.in/', '/logos/ugc.png'],
